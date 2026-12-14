@@ -32,6 +32,8 @@
             line-height: 1.6
         }
 
+        #particles-js { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+        nav, main, footer { position: relative; z-index: 1; }
         a {
             color: inherit
         }
@@ -285,6 +287,7 @@
 </head>
 
 <body>
+    <div id="particles-js" aria-hidden="true"></div>
     <nav>
         <div class="wrap nav">
             <div class="brand">naz<span>585</span></div>
@@ -393,7 +396,11 @@
     <footer>
         <div class="wrap">© <span id="year"></span> Mohammed Islam · Built for naz585</div>
     </footer>
-    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      particlesJS('particles-js',{particles:{number:{value:70,density:{enable:true,value_area:850}},color:{value:['#50e3c2','#5aa9ff','#ffffff']},shape:{type:'circle'},opacity:{value:.42,random:true},size:{value:3,random:true},line_linked:{enable:true,distance:145,color:'#5aa9ff',opacity:.2,width:1},move:{enable:true,speed:1.4,direction:'none',random:true,straight:false,out_mode:'out',bounce:false}},interactivity:{detect_on:'canvas',events:{onhover:{enable:true,mode:'grab'},onclick:{enable:true,mode:'push'},resize:true},modes:{grab:{distance:150,line_linked:{opacity:.45}},push:{particles_nb:3}}},retina_detect:true});
+    </script>
 </body>
 
 </html>
